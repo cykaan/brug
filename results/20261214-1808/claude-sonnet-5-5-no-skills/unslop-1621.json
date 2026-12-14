@@ -1,0 +1,24 @@
+{
+  "model": "claude-sonnet-5-5",
+  "findings": [
+    {
+      "file": "test/detect.test.js",
+      "line": 13871,
+      "severity": "nit",
+      "title": "ION-BADGE test compares two results instead of checking a value",
+      "body": "The `<ION-BADGE>` assertion only checks that the uppercase and lowercase inputs give the same lines. If both returned `[]`, for example after `ion-badge` was dropped from `badgeName`, it would still pass. It does not show that the uppercase form is detected.",
+      "example": "`lines('<ION-BADGE>Beta</ION-BADGE>\\n', \"page.htm\")` is only compared with `lines(\"<ion-badge>Beta</ion-badge>\\n\", \"page.htm\")`. Asserting `[1]` directly would catch a regression in both forms."
+    }
+  ],
+  "summary": "The change applies the existing `lowerHtmlNames` helper to `static-badge`, the same way the other rules already do. I found no functional problems. One test assertion is weaker than it looks.",
+  "usage": {
+    "input": 6442,
+    "output": 1261,
+    "cache_read": 7250,
+    "cache_write": 3625,
+    "calls": 3,
+    "tool_calls": 3
+  },
+  "cost_usd": 0.0352815,
+  "seconds": 10.20810515
+}

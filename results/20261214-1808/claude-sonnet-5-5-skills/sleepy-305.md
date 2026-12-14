@@ -1,0 +1,7 @@
+**brug** (claude-sonnet-5-5) — The change correctly turns the home folder into `~`. The new early return in `shell_path` also catches a path literally named `~`, which before this change was quoted and is now left bare. It is an edge case, since the report passes absolute paths.
+
+- **missed_case** `src/util.rs:37` — shell_path leaves a relative path named `~` unquoted, so the shell expands it to the home folder
+  The early return checks the text `short == "~"`, not whether the path is the home folder. `tilde` also returns `~` for a relative path literally named `~`, because `strip_prefix(home)` fails and it falls back to `path.display()`. Before this change that case reached the quoting code and came out as `'~'`, which is a literal name. Now it returns bare `~`, which a shell expands to $HOME. The Discard command in the morning report (`git -C {repo} worktree remove {dir}`) is built from these paths. A `~` path would only show up if a repo or task dir were relative, which is unlikely because the callers pass absolute paths. The fix is to decide on the real path (`path == home()` and home not empty) and not on the shortened string. The new tests do not cover a folder named `~`.
+  Example: shell_path(Path::new("~")) now returns `~` (it was `'~'`). Pasted into `git -C ~ worktree remove ...`, it targets the home folder, not a folder named `~`.
+
+<sub>3 calls, 2 tool calls, $0.0343, 8s</sub>

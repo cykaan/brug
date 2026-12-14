@@ -1,0 +1,24 @@
+{
+  "model": "claude-opus-5-5",
+  "findings": [
+    {
+      "file": "src/util.rs",
+      "line": 37,
+      "severity": "bug",
+      "title": "shell_path leaves a relative path named `~` unquoted, so a shell expands it to $HOME",
+      "body": "`shell_path` now returns `tilde(path)` as is whenever the result is `\"~\"`. But `tilde` also returns `\"~\"` for a path that is not under home, through `path.display()`. That happens with the relative path `~`, a folder named `~` in the current directory, which is the folder #230 says sleepytoken used to create. Before this change, `~` failed the `plain` check, so `shell_path(Path::new(\"~\"))` gave `'~'`. That stays a literal name in a shell. Now it gives `~`, which a shell expands to the home folder. The value goes into the morning report's Keep and Discard commands (report.rs:279-281), which people paste into a terminal: `git -C ~ worktree remove ~ && ...` then acts on $HOME, not on the `~` folder. Fix: decide on the path, not on the produced string. For example, check `path == home()`, or `path.strip_prefix(&home)` giving an empty rest, before returning the bare `~`. Or let `tilde` report whether it shortened the path. A test line `assert_eq!(shell_path(Path::new(\"~\")), \"'~'\")` would catch this.",
+      "example": "shell_path(Path::new(\"~\")) gave \"'~'\" before this PR and gives \"~\" now. Pasted into `git -C ~ log b`, the shell runs git in $HOME instead of in the ./~ folder."
+    }
+  ],
+  "summary": "The home-folder fix works for the real home folder. But `shell_path` decides on the string `tilde` returns, not on the path, so a relative folder literally named `~` is now printed unquoted, and a shell turns it into the home folder. Before this change it came out quoted as `'~'`.",
+  "usage": {
+    "input": 3287,
+    "output": 1309,
+    "cache_read": 25250,
+    "cache_write": 6754,
+    "calls": 3,
+    "tool_calls": 2
+  },
+  "cost_usd": 0.078148,
+  "seconds": 14.862305165
+}

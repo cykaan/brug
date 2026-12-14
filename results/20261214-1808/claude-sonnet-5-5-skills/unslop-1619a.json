@@ -1,0 +1,15 @@
+{
+  "model": "claude-sonnet-5-5",
+  "findings": [],
+  "summary": "I found no problems. `accent-word` now runs its input through `lowerHtmlNames`, the same helper that `clickable-div` and `img-no-alt` use. The lowering keeps offsets unchanged, so the hit positions stay correct. Reading the code, the new test would fail on the old code, because `CLASS=` was never matched by the case-sensitive `class` pattern.",
+  "usage": {
+    "input": 9289,
+    "output": 1513,
+    "cache_read": 17326,
+    "cache_write": 2792,
+    "calls": 3,
+    "tool_calls": 3
+  },
+  "cost_usd": 0.042420599999999996,
+  "seconds": 11.926277305
+}

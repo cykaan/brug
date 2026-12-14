@@ -1,0 +1,24 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [
+    {
+      "file": "skills/unslop-anything/scripts/detect.js",
+      "line": 8570,
+      "severity": "pre_existing",
+      "title": "class match also fires on data-class= (and now data-CLASS=)",
+      "body": "The classes regex `/(?:class|className)\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|\\{)/i` has no left boundary, so it matches the tail of `data-class=`. Input: `<h1>Ship invoices <span data-class=\"text-indigo-600\">faster</span></h1>`. The regex reads `class=\"text-indigo-600\"` inside `data-class`, so the span counts as an accent and the heading is reported, even though the span has no class. The author already excludes data-className for the CSS-module check (the comment says so), but not for this check. The old code had the same bug for lowercase data-class. The added /i flag widens it to `data-CLASS=`, which after lowerHtmlNames is not lowered because the name is in the data- prefix form. Fix: require a non-name character before the name, e.g. `/(?<![\\w-])(?:class|className)\\s*=.../i`. Add a test with `data-class=` that expects no hit.",
+      "example": ""
+    }
+  ],
+  "summary": "The change routes accent-word through lowerHtmlNames, keeps unquoted values' case, and makes the class-attribute match case-insensitive. Offsets stay valid and the new test cases trace correctly. One false positive remains on the class-attribute match: it matches inside data-class, and the new /i flag extends that to data-CLASS.",
+  "usage": {
+    "input": 20229,
+    "output": 8849,
+    "cache_read": 32378,
+    "cache_write": 5574,
+    "calls": 4,
+    "tool_calls": 4
+  },
+  "cost_usd": 0.007467929999999999,
+  "seconds": 40.819940613
+}

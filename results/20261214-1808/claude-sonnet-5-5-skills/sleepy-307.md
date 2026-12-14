@@ -1,0 +1,7 @@
+**brug** (claude-sonnet-5-5) — The `percent` parser is correct and out-of-range values are still caught by the existing 0–100 check. The new test, however, expects a successful dry run, which fails on any machine with no coding agent on PATH, such as CI.
+
+- **test** `tests/errors.rs:118` — reserve_takes_a_percent_sign needs a coding agent on PATH, so it fails where none is installed
+  The test runs `run --dry-run --for 1m --reserve 20%` with the real `PATH` and asserts `out.status.success()`. In `night::run`, a dry run still looks for installed agents. If none is on PATH it bails with `no coding agent found on PATH (looked for …)` and exits 1. Another test, `spaces_and_a_trailing_comma_in_agents_are_not_names` in tests/agents_flag.rs, shows this: it sets `PATH` to an empty folder and gets exactly that error. The test passes on the author's machine, where `claude` or `codex` is installed, and fails on a CI runner that has none. The `reserve 20%` text comes from the start message, so the new behaviour is never checked in that case. The "lots" half of the test is fine, because clap rejects it before the night starts.
+  Example: On a runner with no agent: `sleepytoken run --dry-run --for 1m --reserve 20%` exits 1 with `no coding agent found on PATH`, so `assert!(out.status.success())` fails. Fix: put a stand-in executable named `codex` in a temp dir and set `PATH` to it. Or test `percent` with a unit test in src/main.rs, and keep the integration test for the exit-2 error on a bad value.
+
+<sub>7 calls, 10 tool calls, $0.1311, 16s</sub>

@@ -1,0 +1,15 @@
+{
+  "model": "claude-opus-5-5",
+  "findings": [],
+  "summary": "I found no problems in this change. Before it, the rule's heading check `<(?:h[2-6]|…)` only knew lowercase names, so it missed `<H3>`. Now `lowerHtmlNames` lowercases names written in capitals, keeps every offset, and leaves text between tags and quoted values as they were. The other checks in the rule already ignore case: the closing-tag filter has `/i`, and so does `SEQUENCE_SIGN`. The new test fails on the old code, because uppercase input gave `[]` there, and passes with the fix.",
+  "usage": {
+    "input": 10397,
+    "output": 1747,
+    "cache_read": 24407,
+    "cache_write": 2917,
+    "calls": 4,
+    "tool_calls": 4
+  },
+  "cost_usd": 0.0959944,
+  "seconds": 17.267296975
+}

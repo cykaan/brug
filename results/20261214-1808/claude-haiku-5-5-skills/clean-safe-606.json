@@ -1,0 +1,15 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The change moves the Postman API key rule onto the same escape-aware prefix and capture-group form as its sibling provider rules, with a unit case and a fixture line. I found no bugs in the regex, the unit test, or the fixture expectations.",
+  "usage": {
+    "input": 47694,
+    "output": 3152,
+    "cache_read": 34774,
+    "cache_write": 3801,
+    "calls": 5,
+    "tool_calls": 9
+  },
+  "cost_usd": 0.007168265,
+  "seconds": 15.951396887
+}

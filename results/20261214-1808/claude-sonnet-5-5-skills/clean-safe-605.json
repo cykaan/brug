@@ -1,0 +1,15 @@
+{
+  "model": "claude-sonnet-5-5",
+  "findings": [],
+  "summary": "The change gives `secret.twilio-api-key` the same `(?:\\\\[nrt]|\\b)(…)` prefix and capture group the other provider rules use. I found no problems. The new test case, the fixture line and the EXPECTED entry all line up.",
+  "usage": {
+    "input": 12358,
+    "output": 1048,
+    "cache_read": 26939,
+    "cache_write": 3761,
+    "calls": 4,
+    "tool_calls": 6
+  },
+  "cost_usd": 0.0472924,
+  "seconds": 8.050216924
+}

@@ -1,0 +1,15 @@
+{
+  "model": "claude-sonnet-5-5",
+  "findings": [],
+  "summary": "The change is small and matches the pattern used by the neighbouring provider rules. I found no problems. I did not run the tests.",
+  "usage": {
+    "input": 2930,
+    "output": 574,
+    "cache_read": 9760,
+    "cache_write": 4880,
+    "calls": 3,
+    "tool_calls": 4
+  },
+  "cost_usd": 0.024776,
+  "seconds": 6.45729532
+}

@@ -1,0 +1,15 @@
+{
+  "model": "claude-opus-5-5",
+  "findings": [],
+  "summary": "I found no problems. The Twilio regex now uses the same `(?:\\\\[nrt]|\\b)(...)` capture form as the other provider rules. The `{{fake:twilio}}` placeholder already exists in `tests/common`, and the fixture, EXPECTED line, unit-test case and CHANGELOG entry all match.",
+  "usage": {
+    "input": 6864,
+    "output": 800,
+    "cache_read": 14250,
+    "cache_write": 4750,
+    "calls": 4,
+    "tool_calls": 4
+  },
+  "cost_usd": 0.070056,
+  "seconds": 8.951401818
+}

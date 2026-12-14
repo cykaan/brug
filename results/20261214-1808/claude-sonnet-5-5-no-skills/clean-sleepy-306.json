@@ -1,0 +1,24 @@
+{
+  "model": "claude-sonnet-5-5",
+  "findings": [
+    {
+      "file": "CHANGELOG.md",
+      "line": 85,
+      "severity": "nit",
+      "title": "New changelog entry is appended at the bottom of Unreleased",
+      "body": "The Unreleased section lists newest entries first. The top entries are #304, #303, #302, and so on, counting down. The new #306 entry was added at the bottom of the section, after #214/#226, instead of at the top above #304.",
+      "example": ""
+    }
+  ],
+  "summary": "The `%` handling in `reserve_answer` is correct and the test covers it. The only problem is that the changelog entry is in the wrong position.",
+  "usage": {
+    "input": 1344,
+    "output": 807,
+    "cache_read": 8082,
+    "cache_write": 8082,
+    "calls": 2,
+    "tool_calls": 1
+  },
+  "cost_usd": 0.0317712,
+  "seconds": 6.921988852
+}

@@ -1,0 +1,24 @@
+{
+  "model": "claude-sonnet-5-5",
+  "findings": [
+    {
+      "file": "test/detect.test.js",
+      "line": 13871,
+      "severity": "test",
+      "title": "ION-BADGE assertion compares two results and never checks they are non-empty",
+      "body": "The `<ION-BADGE>` case asserts only that the upper-case result equals the lower-case result. If neither version is flagged, both are `[]` and the test passes. That would also happen on the old code, so this line does not show the fix works. The other assertions are explicit. This one should be explicit too.",
+      "example": "`lines('<ION-BADGE>Beta</ION-BADGE>\\n', \"page.htm\")` and `lines(\"<ion-badge>Beta</ion-badge>\\n\", \"page.htm\")` are both `[]` if `ion-badge` stopped being matched. `deepStrictEqual` still passes. Assert `[1]` instead."
+    }
+  ],
+  "summary": "The change follows the pattern already used by three other rules. It calls `lowerHtmlNames` at the top of `static-badge`, and offsets stay the same. I found one weak test and no bugs in the code.",
+  "usage": {
+    "input": 7020,
+    "output": 1529,
+    "cache_read": 17014,
+    "cache_write": 2636,
+    "calls": 3,
+    "tool_calls": 3
+  },
+  "cost_usd": 0.0376214,
+  "seconds": 13.00758463
+}

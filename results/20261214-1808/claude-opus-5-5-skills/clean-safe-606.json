@@ -1,0 +1,15 @@
+{
+  "model": "claude-opus-5-5",
+  "findings": [],
+  "summary": "I found no problems. The Postman pattern now uses the same `(?:\\\\[nrt]|\\b)(...)` form as the other provider rules, so a key right after an escaped `\\n`, `\\r` or `\\t` is reported. The key sits in capture group 1, so only the key is masked and the escape is not. The new unit test case (24 and 34 hex characters, a short look-alike, and a trailing hex `a` that blocks the too-long form) and fixture line 177 match the existing `{{fake:postman}}` generator and the EXPECTED numbering.",
+  "usage": {
+    "input": 28508,
+    "output": 1149,
+    "cache_read": 42489,
+    "cache_write": 3801,
+    "calls": 6,
+    "tool_calls": 5
+  },
+  "cost_usd": 0.1645148,
+  "seconds": 13.547624972
+}

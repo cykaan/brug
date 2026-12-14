@@ -1,0 +1,15 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The change moves the reserve parsing in `sleepytoken init` into a `reserve_answer` helper that strips one trailing `%`, so `20%` now reads like `20`. I checked the trimming, the error messages, the 0–100 range check, and the test module's access to the private helper. I found no bugs.",
+  "usage": {
+    "input": 1208,
+    "output": 1116,
+    "cache_read": 8082,
+    "cache_write": 8082,
+    "calls": 2,
+    "tool_calls": 1
+  },
+  "cost_usd": 0.00176987,
+  "seconds": 5.557215216
+}

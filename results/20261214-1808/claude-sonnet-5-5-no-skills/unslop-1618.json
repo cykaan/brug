@@ -1,0 +1,15 @@
+{
+  "model": "claude-sonnet-5-5",
+  "findings": [],
+  "summary": "The change lowercases all-caps HTML tag and attribute names in `nested-cards` by calling the existing `lowerHtmlNames` helper, as other rules already do. I found no problems. The helper keeps offsets unchanged and leaves mixed-case names alone. `file` is passed to every rule's `find`, and the new test covers the upper-case and lower-case forms.",
+  "usage": {
+    "input": 20384,
+    "output": 955,
+    "cache_read": 11364,
+    "cache_write": 3788,
+    "calls": 4,
+    "tool_calls": 5
+  },
+  "cost_usd": 0.060924400000000004,
+  "seconds": 9.101729037
+}

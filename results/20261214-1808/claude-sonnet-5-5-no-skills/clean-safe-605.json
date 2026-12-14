@@ -1,0 +1,15 @@
+{
+  "model": "claude-sonnet-5-5",
+  "findings": [],
+  "summary": "The Twilio rule now uses the same `(?:\\\\[nrt]|\\b)(...)\\b` pattern as the sibling provider rules, with a matching unit-test row, fixture line and EXPECTED entry. I found no problems.",
+  "usage": {
+    "input": 8212,
+    "output": 835,
+    "cache_read": 14250,
+    "cache_write": 4750,
+    "calls": 4,
+    "tool_calls": 5
+  },
+  "cost_usd": 0.038074,
+  "seconds": 6.737119428
+}

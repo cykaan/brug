@@ -1,0 +1,15 @@
+{
+  "model": "claude-opus-5-5",
+  "findings": [],
+  "summary": "I found no problems. The Doppler token pattern now has the same `(?:\\\\[nrt]|\\b)(...)` form and capture group as the other provider rules. The new unit test case and fixture line (`{{fake:doppler}}` is defined in tests/common/mod.rs) line up with the EXPECTED entry at config.py:177.",
+  "usage": {
+    "input": 4778,
+    "output": 724,
+    "cache_read": 9760,
+    "cache_write": 4880,
+    "calls": 3,
+    "tool_calls": 2
+  },
+  "cost_usd": 0.059944,
+  "seconds": 8.15909695
+}

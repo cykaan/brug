@@ -1,0 +1,15 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The Doppler rule now accepts an escaped \\n, \\r or \\t before `dp.pt.`, using the same prefix form as the sibling provider rules. I found no bug: the token is the capture group, the fixture line and expected line 177 match, `{{fake:doppler}}` resolves in tests/common/mod.rs, and the unit test covers the positive and a short lookalike.</summary>\n<parameter name=\"findings\">[]",
+  "usage": {
+    "input": 9322,
+    "output": 2891,
+    "cache_read": 19524,
+    "cache_write": 3891,
+    "calls": 3,
+    "tool_calls": 5
+  },
+  "cost_usd": 0.0030593149999999995,
+  "seconds": 14.77881835
+}

@@ -1,0 +1,9 @@
+**brug** (claude-opus-5-5) — The parser change is fine: `20%`, ` 20 % `, `%` and `nan` all end up accepted or refused as they should, and the existing 0–100 check still applies. The problem is the new test. It only passes on a machine that has a real coding agent installed. Separately, `init` has the same `%` problem and the PR doesn't fix it there.
+
+- **test** `tests/errors.rs:118` — Test needs a real agent on PATH, so it fails in CI
+  The test runs `sleepytoken run --dry-run --for 1m --reserve 20%` with a temporary HOME, no config and the inherited PATH, then asserts success. In `night::run` the dry run still builds the runnable agent list (src/night.rs:213-233). If no agent is found it stops with `no coding agent found on PATH (looked for …)` and exit code 1. On a CI runner without `claude`, `codex` and the rest installed, `out.status.success()` is false and the test fails. On a developer machine that has one installed it passes, so the test result depends on the machine. The other dry-run tests that expect success (tests/night.rs `dry_run_starts_no_agent` and the ones after it) avoid this by writing a config with a fake agent (`--agents sleepy`). This test should do the same. It could also just check that clap accepts the value, e.g. that the exit code is not 2 and stderr has no `invalid value`.
+  Example: On CI with no coding agent installed: `run --dry-run --for 1m --reserve 20%` exits 1 with `no coding agent found on PATH`, so `assert!(out.status.success())` fails.
+- **missed_case** `src/init.rs:184` — `init` reserve prompt still refuses `20%`
+  `sleepytoken init` asks `Morning budget reserve % (0 to disable)` and parses the answer with a plain `str::parse::<f64>()`. Typing `20%` at a prompt that has `%` in its label still fails with `reserve "20%" is not a number`. This is the same input the PR fixes for `--reserve`. The new `percent` helper could be reused here.
+
+<sub>11 calls, 11 tool calls, $0.3015, 23s</sub>

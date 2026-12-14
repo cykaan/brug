@@ -1,0 +1,6 @@
+**brug** (claude-haiku-5-5) — The change lowers all-caps HTML tag and attribute names before the static-badge rule runs, so <SPAN CLASS="badge">New</SPAN> is now read as a badge. I checked the helper, its call site, and the offsets; the code looks correct. The only problem I found is that one new test assertion cannot fail.
+
+- **test** `test/detect.test.js:13861` — The ION-BADGE assertion compares two results and never checks that either fires
+  The line `assert.deepStrictEqual(lines('<ION-BADGE>Beta</ION-BADGE>\n', "page.htm"), lines("<ion-badge>Beta</ion-badge>\n", "page.htm"));` only checks that the upper-case and lower-case inputs give the same result. If the rule returns [] for both (for example if lowerHtmlNames broke, or the badge never fired for this tag), the test still passes. Every other assertion in the test expects a concrete line list, so this one is the odd one out. Fix: assert the value directly, `assert.deepStrictEqual(lines('<ION-BADGE>Beta</ION-BADGE>\n', "page.htm"), [1]);`, and keep the comparison only as an extra check. The first two assertions do fail on the old code (the old class regex is case-sensitive and the old span name check is lower-case only), so the CLASS case is covered.
+
+<sub>3 calls, 4 tool calls, $0.0032, 19s</sub>

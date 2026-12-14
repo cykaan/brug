@@ -1,0 +1,15 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The change routes nested-cards through lowerHtmlNames, so all-caps HTML tag and attribute names such as <ION-CARD> and <DIV CLASS=\"...\"> are now detected. The offset-preserving approach and the new test look correct. However, lowerHtmlNames only lowercases names with no lowercase letters, so mixed-case names like <DIV Class=\"...\"> still miss, despite the \"any case\" title.</summary>\n<parameter name=\"findings\">[{\"file\":\"skills/unslop-anything/scripts/detect.js\",\"line\":4779,\"severity\":\"missed_case\",\"title\":\"Mixed-case HTML names are still missed, so the 'any case' fix is partial\",\"body\":\"lowerHtmlNames (line 3120) only lowercases a name when it has no lowercase letter (`/[a-z]/.test(name) ? name : name.toLowerCase()`). A name like `Class` in `<DIV Class=\\\"card ...\\\">` keeps its capital C, so isClassCard's exact check `m[1] === \\\"class\\\"` (line 987) fails and the element is not seen as a card. The same happens for tag names like `<Ion-Card>` or `<Div>`, which the case-sensitive cardTags regex does not match after the rule. The test only covers all-caps input, so this gap is not exercised. The comment at line 3113 documents the choice for Angular camelCase, but the rule now claims to read names 'in any case'. Either lowercase HTML-only names in these files more precisely (for example, by excluding known camelCase Angular attributes), or narrow the title and test to say all-caps names.\",\"example\":\"File index.html containing `<DIV Class=\\\"card rounded-xl border p-6 shadow\\\"><DIV Class=\\\"card rounded-xl border p-6 shadow\\\">x</DIV></DIV>`: the tag name DIV becomes div, but `Class` stays as written, so isClassCard reads no class and nested-cards reports nothing, while the all-caps `CLASS` version is reported.\"}]",
+  "usage": {
+    "input": 17579,
+    "output": 3838,
+    "cache_read": 15152,
+    "cache_write": 3788,
+    "calls": 5,
+    "tool_calls": 6
+  },
+  "cost_usd": 0.00430192,
+  "seconds": 18.326154351
+}

@@ -1,0 +1,15 @@
+{
+  "model": "claude-sonnet-5-5",
+  "findings": [],
+  "summary": "The change is correct and small. `tilde` now returns `~` for the home folder itself, and `shell_path` returns it unquoted. I checked the callers in `report.rs`, `init.rs` and the sources, and found nothing that depends on the old `~/` form.",
+  "usage": {
+    "input": 8588,
+    "output": 666,
+    "cache_read": 15486,
+    "cache_write": 7743,
+    "calls": 3,
+    "tool_calls": 3
+  },
+  "cost_usd": 0.0447421,
+  "seconds": 7.490335397
+}

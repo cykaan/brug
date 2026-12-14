@@ -1,0 +1,15 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "Small change: `sleepytoken init` now accepts a trailing `%` in the reserve answer by moving the parse into `reserve_answer`, which strips one `%` and keeps the same range check and error messages. I found no bug in the new parsing, and the test module reaches the helper through `use super::*`.",
+  "usage": {
+    "input": 941,
+    "output": 885,
+    "cache_read": 14921,
+    "cache_write": 7093,
+    "calls": 2,
+    "tool_calls": 1
+  },
+  "cost_usd": 0.0015724349999999998,
+  "seconds": 4.599438496
+}

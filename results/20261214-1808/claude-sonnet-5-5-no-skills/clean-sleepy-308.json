@@ -1,0 +1,15 @@
+{
+  "model": "claude-sonnet-5-5",
+  "findings": [],
+  "summary": "The change swaps `{:.0}` for a new `util::set_percent` helper at every place a reserve is shown: the schedule summary, `usage_line` (used by `status` and the night's agent line), and the four night log messages. I found no bug. `util` is imported in `night.rs` and `schedule.rs`, and `usage.rs` calls `crate::util::set_percent`. No other place formats a reserve rounded.",
+  "usage": {
+    "input": 12439,
+    "output": 823,
+    "cache_read": 36573,
+    "cache_write": 12191,
+    "calls": 4,
+    "tool_calls": 4
+  },
+  "cost_usd": 0.0672428,
+  "seconds": 7.162346361
+}

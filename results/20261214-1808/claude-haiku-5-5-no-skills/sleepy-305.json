@@ -1,0 +1,15 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The change makes `tilde` return `~` for the home folder itself, and `shell_path` returns that unquoted, so the morning report no longer prints `~/''`. I checked the callers of `tilde` and `shell_path` (init, agents, report, notes, repos, sessions, tasks, usage) and found no code that depends on the old `~/` output for the home folder. `expand(\"~\")` maps back to home, so the round trip in the new test holds.</summary>\n<parameter name=\"findings\">[]",
+  "usage": {
+    "input": 5735,
+    "output": 1481,
+    "cache_read": 15486,
+    "cache_write": 7743,
+    "calls": 3,
+    "tool_calls": 3
+  },
+  "cost_usd": 0.002436735,
+  "seconds": 7.66608396
+}

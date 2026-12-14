@@ -1,0 +1,15 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The change runs the decorative-numbering rule on a copy of the file with all-caps HTML tag and attribute names lowered (via the existing lowerHtmlNames helper). I found no concrete input where it gives a wrong result. Offsets are preserved, SEQUENCE_SIGN is case-insensitive so lowering cannot hide a sequence word, and the new test fails without the change because <H3> would not match the lowercase heading pattern.",
+  "usage": {
+    "input": 9732,
+    "output": 5024,
+    "cache_read": 24407,
+    "cache_write": 2917,
+    "calls": 4,
+    "tool_calls": 4
+  },
+  "cost_usd": 0.004093895,
+  "seconds": 24.359637773
+}

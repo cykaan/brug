@@ -1,0 +1,24 @@
+{
+  "model": "claude-opus-5-5",
+  "findings": [
+    {
+      "file": "test/detect.test.js",
+      "line": 13870,
+      "severity": "test",
+      "title": "The ION-BADGE assertion passes even if neither case is flagged",
+      "body": "The new test compares the result for `<ION-BADGE>` with the result for `<ion-badge>`, but never checks that the lowercase version is flagged. If a later change stopped static-badge from flagging `ion-badge` in .htm files, both calls would return [] and this assertion would still pass, so it would no longer test the case-insensitive tag-name path, which is what this PR adds. It would be better to check the exact result, `[1]`, as the SPAN assertions above it do.",
+      "example": "If `ion-badge` were dropped from `badgeName`, `lines('<ION-BADGE>Beta</ION-BADGE>\\n','page.htm')` and the lowercase call would both return [] and the test would still pass."
+    }
+  ],
+  "summary": "The fix looks correct to me. static-badge now runs `lowerHtmlNames` on the source before matching, and that helper changes no offsets. It leaves quoted values and the text between tags alone, so badge words like \"NEW\" are still matched as written. Tag names, `class` and `hidden` (which `renderedConditionally` checks) now get read in any case. I found one small weakness in the new test.",
+  "usage": {
+    "input": 41921,
+    "output": 2654,
+    "cache_read": 21750,
+    "cache_write": 3625,
+    "calls": 7,
+    "tool_calls": 7
+  },
+  "cost_usd": 0.243239,
+  "seconds": 26.459479388
+}

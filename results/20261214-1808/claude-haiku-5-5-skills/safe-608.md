@@ -1,0 +1,6 @@
+**brug** (claude-haiku-5-5) — The new PHP rule catches the fixture cases and the exemption works for the length, count and safe-call lines. One real false positive comes from the unbounded `[^\n]*` gap, which can join two statements on one line.
+
+- **bug** `src/rules/code.rs:1219` — Secret name on one statement, insecure call in a later statement on the same line is reported
+  The PHP pattern joins the secret-like name and the insecure call with `[^\n]*`, which runs past `;`. So a safe secret assignment followed by an unrelated `rand()` on the same line is flagged on the secret's line. The exemption only looks at the start of the match, so it cannot save it. The existing JS/Python rule has the same shape, but for PHP, where `;` ends statements and one-liners are common, this is easy to hit. Example: `$sessionId = bin2hex(random_bytes(16)); $jitter = mt_rand(1, 10);` matches `session` ... `mt_rand(` and reports code.insecure-random, although the session id comes from random_bytes(). The gap should stop at the statement end, for example `[^;\n]*` instead of `[^\n]*`, so the call must belong to the same assignment. Add this line to random_tokens.php as a quiet case, with the expected list updated to match.
+
+<sub>3 calls, 5 tool calls, $0.0042, 23s</sub>

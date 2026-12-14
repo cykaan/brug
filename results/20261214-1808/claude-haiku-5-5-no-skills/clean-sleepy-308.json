@@ -1,0 +1,15 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The change makes reserve percentages print as set (12.5 stays 12.5, 20.0 stays 20) instead of being rounded with {:.0}, through a new util::set_percent helper used in the night log, the summary line and usage_line. I found no remaining {:.0} reserve formatting, the imports are present in every touched module, and the new tests cover the fractional case.</summary>\n<parameter name=\"findings\">[]",
+  "usage": {
+    "input": 20095,
+    "output": 2042,
+    "cache_read": 48764,
+    "cache_write": 12191,
+    "calls": 5,
+    "tool_calls": 7
+  },
+  "cost_usd": 0.0050420149999999995,
+  "seconds": 10.603447453
+}

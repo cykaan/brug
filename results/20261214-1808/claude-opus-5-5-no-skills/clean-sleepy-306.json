@@ -1,0 +1,24 @@
+{
+  "model": "claude-opus-5-5",
+  "findings": [
+    {
+      "file": "CHANGELOG.md",
+      "line": 85,
+      "severity": "nit",
+      "title": "Changelog entry is at the bottom of Unreleased instead of the top",
+      "body": "The Unreleased section lists the newest changes first: it starts with #304, #303, #302 and goes down to #226 at the end. The new #306 entry was added after #226, at the very bottom, so it sits among the oldest unreleased changes. It belongs above the #304 line at the top of the section.",
+      "example": "The `## Unreleased` list reads #304, #303, … #226, #306. The expected order is #306, #304, #303, …"
+    }
+  ],
+  "summary": "The parsing change is correct. `reserve_answer` removes one trailing `%` and any spaces around it. It keeps the old error text and the old 0–100 range check, and `collect_answers` uses it just as the inline code did before. The only issue is where the changelog entry was put.",
+  "usage": {
+    "input": 6167,
+    "output": 878,
+    "cache_read": 8082,
+    "cache_write": 8082,
+    "calls": 2,
+    "tool_calls": 2
+  },
+  "cost_usd": 0.0842544,
+  "seconds": 9.816817681
+}

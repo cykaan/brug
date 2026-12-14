@@ -1,0 +1,15 @@
+{
+  "model": "claude-sonnet-5-5",
+  "findings": [],
+  "summary": "The Postman rule now uses the same `(?:\\\\[nrt]|\\b)(...)\\b` shape as the other provider rules, with the key in capture group 1. I found no problems. The new unit-test case, the fixture line, the EXPECTED entry and the changelog line are consistent with it.",
+  "usage": {
+    "input": 12780,
+    "output": 1023,
+    "cache_read": 34774,
+    "cache_write": 3801,
+    "calls": 5,
+    "tool_calls": 6
+  },
+  "cost_usd": 0.048769900000000005,
+  "seconds": 7.889030254
+}

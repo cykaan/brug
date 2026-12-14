@@ -1,0 +1,32 @@
+{
+  "model": "claude-opus-5-5",
+  "findings": [
+    {
+      "file": "src/rules/code.rs",
+      "line": 1224,
+      "severity": "missed_case",
+      "title": "Assigning into an array element (`$_SESSION['token'] = ...`) is never reported",
+      "body": "After the secret-like name, the pattern only allows `\\w*['\"]?\\s*` before `=`, `=>` or `:`. In `$_SESSION['csrf_token'] = md5(uniqid(rand(), true));`, the name `csrf_token'` is followed by `]`, so the match fails at that start. The `_SESSION` start (`_` + case-insensitive `session`) also fails, because the next character is `[`. This is probably the most common insecure-token pattern in PHP code, along with `$data['reset_token'] = mt_rand(...)`, and the rule misses all of these. The pattern needs an optional `['\"]?\\]` after the name, and the fixture should include an array-element case.",
+      "example": "`$_SESSION['csrf_token'] = md5(uniqid(rand(), true));` produces no finding. `$csrf_token = md5(uniqid(rand(), true));` is reported."
+    },
+    {
+      "file": "src/rules/code.rs",
+      "line": 1224,
+      "severity": "bug",
+      "title": "`::` counts as an assignment, so a `Session::`/`Token::` static call is read as a secret name",
+      "body": "The separator `(?:=>?|:)` matches the first `:` of PHP's `::` scope operator. A Laravel facade call like `Session::put(...)` (or any class whose name contains Token, Secret, Session or Key) then counts as a secret-like name, and any `rand()` later on that line is reported. The `unless` pattern can't rescue these lines, because it expects a count-like suffix right before `[:=]`. The separator should reject `::`, for example `=>?|:(?!:)`. The `regex` crate has no lookahead, so in practice this means `=>?` or a `:` followed by a non-colon character.",
+      "example": "`Session::put('dice', rand(1, 6));` is reported as code.insecure-random (Medium), even though the stored value is a dice roll, not a secret."
+    }
+  ],
+  "summary": "The new PHP rule catches assignments to secret-like variables and array keys, but it misses the most common way PHP code stores a weak CSRF/session token: assigning into an array element such as `$_SESSION['csrf_token']`. It also treats a static call like `Session::` as a secret name, which reports values that aren't secrets.",
+  "usage": {
+    "input": 148438,
+    "output": 5549,
+    "cache_read": 61800,
+    "cache_write": 5150,
+    "calls": 13,
+    "tool_calls": 15
+  },
+  "cost_usd": 0.742842,
+  "seconds": 58.373203842
+}

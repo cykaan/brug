@@ -1,0 +1,24 @@
+{
+  "model": "claude-opus-5-5",
+  "findings": [
+    {
+      "file": "skills/unslop-anything/scripts/detect.js",
+      "line": 4779,
+      "severity": "missed_case",
+      "title": "Upper-case HTML in .blade.php and .html.erb files is still not read",
+      "body": "nested-cards now sends the source through `lowerHtmlNames(raw, file)`. That helper only acts on files matching `/\\.(?:html?|twig|njk|liquid|hbs|handlebars|ejs)$/i` (line 3117). `stackForFile` also treats `.blade.php` and `.html.erb` as the `web` stack (STACK_BY_SUFFIX, lines 56-59), so nested-cards runs on them. Both are server-rendered HTML, where tag and attribute names ignore case, just like .html. They end in `.php` and `.erb`, so the helper returns them unchanged. `isClassCard` then looks for `m[1] === \"class\"` and finds only `CLASS`, so no card is found. The outer element's matching close tag is also compared by exact case (`name === outerTag`). As a result these files keep the old, case-sensitive behaviour, and the PR title claims more than the change covers. The simplest fix is to extend the helper's file test to `.blade.php` and `.html.erb`, or to key it on the same suffix table `stackForFile` uses, and add one test line for each.",
+      "example": "scanSource('<DIV CLASS=\"card rounded-xl border p-6 shadow\"><DIV CLASS=\"card rounded-xl border p-6 shadow\">x</DIV></DIV>\\n', 'welcome.blade.php', { kind: 'web' }) reports no nested-cards finding. The same text in index.html now reports line 1."
+    }
+  ],
+  "summary": "The fix works for .html/.htm/.twig/.njk/.liquid/.hbs/.ejs, and the new tests fail on the old code as they should. But two server-rendered template types that are scanned as web markup, .blade.php and .html.erb, still skip the new lower-casing step, so upper-case nested cards in them are still missed.",
+  "usage": {
+    "input": 50633,
+    "output": 3036,
+    "cache_read": 44192,
+    "cache_write": 2799,
+    "calls": 7,
+    "tool_calls": 7
+  },
+  "cost_usd": 0.28608540000000005,
+  "seconds": 33.227541669
+}

@@ -1,0 +1,15 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The change widens the Twilio API key regex to accept an escaped \\n, \\r or \\t before the SK prefix, matching the other provider rules. I checked the regex logic, the unit test values, the new fixture line and its line number in EXPECTED, and the `twilio` fake generator in tests/common. I found no problems.",
+  "usage": {
+    "input": 7846,
+    "output": 1898,
+    "cache_read": 4750,
+    "cache_write": 4750,
+    "calls": 2,
+    "tool_calls": 2
+  },
+  "cost_usd": 0.00237485,
+  "seconds": 9.269225263
+}

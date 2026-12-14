@@ -1,0 +1,15 @@
+{
+  "model": "claude-sonnet-5-5",
+  "findings": [],
+  "summary": "The postman rule now has the same escape-prefix and capture group as the other provider rules, with a matching test case and fixture line. I found no problems.",
+  "usage": {
+    "input": 14158,
+    "output": 1107,
+    "cache_read": 14370,
+    "cache_write": 4790,
+    "calls": 4,
+    "tool_calls": 5
+  },
+  "cost_usd": 0.052798,
+  "seconds": 8.973369369
+}

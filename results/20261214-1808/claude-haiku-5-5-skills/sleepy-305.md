@@ -1,0 +1,6 @@
+**brug** (claude-haiku-5-5) — Shortens the home folder to `~` in `tilde`, and `shell_path` now returns `~` unquoted. The home case is right, but the new early return also turns a relative path named `~` into an unquoted `~`, which a shell expands to the home folder.
+
+- **bug** `src/util.rs:36` — A relative folder named `~` is now passed to the shell unquoted
+  `tilde` only shortens absolute paths under home. A relative path `~` does not strip-prefix home, so it falls through to `path.display()` and returns `~`. Before this change, `shell_path` then quoted it, because `~` is not in the plain set, giving `'~'`. The new early return `if short == "~" { return short; }` cannot tell the home folder from this relative path, so `shell_path(Path::new("~"))` now returns `~`. A shell that runs the command expands it to `$HOME`, not to the folder `~` in the current directory. The same ambiguity is in the `tilde` arm: the function decides on the string, not on the real path. The fix is to check the real path, for example `path == home` (or `path.is_absolute()` before the strip), and not the string `~`. The test block does not cover a relative `~`, so the regression is not caught. Reachability is limited, since `report.rs` passes task and repo paths that are normally absolute, so treat this as a narrow case.
+
+<sub>2 calls, 1 tool calls, $0.0013, 9s</sub>

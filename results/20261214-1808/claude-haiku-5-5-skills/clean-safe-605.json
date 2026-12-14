@@ -1,0 +1,15 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The Twilio rule now accepts an escaped \\n, \\r or \\t before the key, using the same prefix form as the other provider rules. I found no bugs. The leading \\b alternative is kept, the trailing \\b still rejects a longer token, the new fixture line is 177 as expected, and the {{fake:twilio}} placeholder exists in tests/common/mod.rs.</summary>\n<parameter name=\"findings\">[]",
+  "usage": {
+    "input": 4895,
+    "output": 1691,
+    "cache_read": 11589,
+    "cache_write": 3761,
+    "calls": 2,
+    "tool_calls": 2
+  },
+  "cost_usd": 0.001921015,
+  "seconds": 8.638026596
+}

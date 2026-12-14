@@ -1,0 +1,15 @@
+{
+  "model": "claude-opus-5-5",
+  "findings": [],
+  "summary": "I found no problems. The new Twilio pattern `(?:\\\\[nrt]|\\b)(SK[0-9a-f]{32})\\b` has the same shape as the other provider rules that handle escapes. The key is in capture group 1, so the masked value does not include the escape. The new fixture line (config.py:177) and the unit-test case would both fail on the old `\\bSK…` pattern and pass with the new one.",
+  "usage": {
+    "input": 48833,
+    "output": 1505,
+    "cache_read": 49964,
+    "cache_write": 3761,
+    "calls": 7,
+    "tool_calls": 7
+  },
+  "cost_usd": 0.2542298,
+  "seconds": 17.78487137
+}

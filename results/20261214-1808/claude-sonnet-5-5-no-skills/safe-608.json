@@ -1,0 +1,15 @@
+{
+  "model": "claude-sonnet-5-5",
+  "findings": [],
+  "summary": "I found no problems in the new PHP `code.insecure-random` rule. I read the regex and the `unless` handling and traced the fixture lines against them by hand. I did not run the test suite.",
+  "usage": {
+    "input": 8488,
+    "output": 2418,
+    "cache_read": 10300,
+    "cache_write": 5150,
+    "calls": 3,
+    "tool_calls": 4
+  },
+  "cost_usd": 0.055061,
+  "seconds": 21.131258173
+}

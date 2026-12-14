@@ -1,0 +1,24 @@
+{
+  "model": "claude-opus-5-5",
+  "findings": [
+    {
+      "file": "skills/unslop-anything/scripts/detect.js",
+      "line": 9200,
+      "severity": "missed_case",
+      "title": "Upper-case badges in .blade.php and .html.erb templates are still missed",
+      "body": "`stackForFile` treats `.blade.php` and `.html.erb` as `web` (STACK_BY_SUFFIX, lines 56-59), so static-badge runs on them. But `lowerHtmlNames` only lowers names when the path ends in `.html?|twig|njk|liquid|hbs|handlebars|ejs` (line 3117). `foo.blade.php` ends in `.php` and `foo.html.erb` ends in `.erb`, so for those files the helper returns the code unchanged. The tag name then stays `SPAN`. It fails `/^(?:span|div|small|sup|p|mark)$/` and the case-sensitive `badgeName`, so there is no finding. Those are the same HTML markup the PR means to cover. The fix is to make the extension check in `lowerHtmlNames` also accept the server-template suffixes, for example `/\\.(?:html?|twig|njk|liquid|hbs|handlebars|ejs|blade\\.php|html\\.erb)$/i`, and to add a `pricing.blade.php` case to the new test. This also affects the other rules that call the helper (lines 7315, 7631, 7721), but this PR now relies on it for static-badge too.",
+      "example": "`scanSource('<SPAN CLASS=\"badge\">New</SPAN>\\n', \"pricing.blade.php\", { kind: \"web\" })` gives no static-badge finding. The same line in `index.html` gives one on line 1."
+    }
+  ],
+  "summary": "The fix works for .html/.htm/.twig/.njk/.liquid/.hbs/.ejs files, and the new test fails on the old code as it should. One missed case: `lowerHtmlNames` does not cover `.blade.php` or `.html.erb`, which are web files that static-badge also scans, so upper-case badges there are still missed.",
+  "usage": {
+    "input": 50993,
+    "output": 3218,
+    "cache_read": 43214,
+    "cache_write": 2636,
+    "calls": 7,
+    "tool_calls": 7
+  },
+  "cost_usd": 0.2901548,
+  "seconds": 33.162396307
+}

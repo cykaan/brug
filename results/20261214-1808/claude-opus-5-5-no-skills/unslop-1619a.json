@@ -1,0 +1,15 @@
+{
+  "model": "claude-opus-5-5",
+  "findings": [],
+  "summary": "I found no problems. The rule now runs its input through `lowerHtmlNames` first, as three other rules already do. That helper keeps every offset the same, so reported line numbers don't move, and it only touches HTML and template files (`.html`, `.htm`, `.twig`, `.njk`, `.liquid`, `.hbs`, `.handlebars`, `.ejs`). Before this change the heading and span patterns already ignored case, but the class-attribute regex did not, so `<SPAN CLASS=\"text-indigo-600\">` was missed; with the names lowered it is now caught. Mixed-case names such as `Heading`, `Title`, `Text` and `Box` are left alone, so the JSX component branches behave as before.",
+  "usage": {
+    "input": 12230,
+    "output": 1855,
+    "cache_read": 7562,
+    "cache_write": 3781,
+    "calls": 3,
+    "tool_calls": 4
+  },
+  "cost_usd": 0.10643739999999999,
+  "seconds": 17.504526575
+}

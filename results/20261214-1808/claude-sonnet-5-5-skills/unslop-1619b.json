@@ -1,0 +1,15 @@
+{
+  "model": "claude-sonnet-5-5",
+  "findings": [],
+  "summary": "I found no problems in this change. `lowerHtmlNames` now keeps unquoted attribute values such as `id=SR-ONLY` unchanged, `accent-word` reads the lowered code, and the `class` regex got an `/i` flag. All the new test cases check out by reading the code. I did not run the tests.",
+  "usage": {
+    "input": 4,
+    "output": 1893,
+    "cache_read": 3914,
+    "cache_write": 5574,
+    "calls": 1,
+    "tool_calls": 0
+  },
+  "cost_usd": 0.0332644,
+  "seconds": 14.097143201
+}

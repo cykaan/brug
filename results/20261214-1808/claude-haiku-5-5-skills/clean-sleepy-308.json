@@ -1,0 +1,15 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The change adds util::set_percent so a reserve prints as set (12.5 stays 12.5) in the night log, the summary line, status, and the reserved-retire message. I checked the imports in schedule.rs, night.rs and usage.rs, the config and init display (init.rs already prints the reserve with Display, so config and the new output agree), and the new tests. I found no bugs.",
+  "usage": {
+    "input": 9057,
+    "output": 1838,
+    "cache_read": 34146,
+    "cache_write": 11202,
+    "calls": 3,
+    "tool_calls": 5
+  },
+  "cost_usd": 0.00356641,
+  "seconds": 9.189252362
+}

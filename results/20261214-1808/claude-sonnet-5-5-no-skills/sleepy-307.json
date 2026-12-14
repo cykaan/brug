@@ -1,0 +1,15 @@
+{
+  "model": "claude-sonnet-5-5",
+  "findings": [],
+  "summary": "The change is small and correct. `--reserve` now goes through a `percent` parser that accepts `20` and `20%`, and the existing 0-100 check still runs afterwards. That check also rejects NaN, so `nan%` is refused. I found no bugs. The dry-run summary line prints `reserve 20%`, which is what the new test expects.",
+  "usage": {
+    "input": 5138,
+    "output": 790,
+    "cache_read": 24999,
+    "cache_write": 8333,
+    "calls": 4,
+    "tool_calls": 4
+  },
+  "cost_usd": 0.0415084,
+  "seconds": 8.155639086
+}

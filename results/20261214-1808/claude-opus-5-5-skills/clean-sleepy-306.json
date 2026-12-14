@@ -1,0 +1,15 @@
+{
+  "model": "claude-opus-5-5",
+  "findings": [],
+  "summary": "I found no problems. `reserve_answer` strips one trailing `%` and the spaces around it, so `20%`, ` 12.5 % ` and `0%` read as numbers. The error text and the 0 to 100 check stay as before. Odd input like `NaN`, `inf` and `-0` is still refused, or treated as 0 (no reserve), as before the change. The new test covers each case it claims.",
+  "usage": {
+    "input": 1990,
+    "output": 625,
+    "cache_read": 14921,
+    "cache_write": 7093,
+    "calls": 2,
+    "tool_calls": 1
+  },
+  "cost_usd": 0.058909199999999995,
+  "seconds": 7.009981213
+}

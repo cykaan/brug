@@ -1,0 +1,10 @@
+**brug** (claude-opus-5-5) — The new PHP rule catches assignments to secret-like variables and array keys, but it misses the most common way PHP code stores a weak CSRF/session token: assigning into an array element such as `$_SESSION['csrf_token']`. It also treats a static call like `Session::` as a secret name, which reports values that aren't secrets.
+
+- **missed_case** `src/rules/code.rs:1224` — Assigning into an array element (`$_SESSION['token'] = ...`) is never reported
+  After the secret-like name, the pattern only allows `\w*['"]?\s*` before `=`, `=>` or `:`. In `$_SESSION['csrf_token'] = md5(uniqid(rand(), true));`, the name `csrf_token'` is followed by `]`, so the match fails at that start. The `_SESSION` start (`_` + case-insensitive `session`) also fails, because the next character is `[`. This is probably the most common insecure-token pattern in PHP code, along with `$data['reset_token'] = mt_rand(...)`, and the rule misses all of these. The pattern needs an optional `['"]?\]` after the name, and the fixture should include an array-element case.
+  Example: `$_SESSION['csrf_token'] = md5(uniqid(rand(), true));` produces no finding. `$csrf_token = md5(uniqid(rand(), true));` is reported.
+- **bug** `src/rules/code.rs:1224` — `::` counts as an assignment, so a `Session::`/`Token::` static call is read as a secret name
+  The separator `(?:=>?|:)` matches the first `:` of PHP's `::` scope operator. A Laravel facade call like `Session::put(...)` (or any class whose name contains Token, Secret, Session or Key) then counts as a secret-like name, and any `rand()` later on that line is reported. The `unless` pattern can't rescue these lines, because it expects a count-like suffix right before `[:=]`. The separator should reject `::`, for example `=>?|:(?!:)`. The `regex` crate has no lookahead, so in practice this means `=>?` or a `:` followed by a non-colon character.
+  Example: `Session::put('dice', rand(1, 6));` is reported as code.insecure-random (Medium), even though the stored value is a dice roll, not a secret.
+
+<sub>13 calls, 15 tool calls, $0.7428, 58s</sub>

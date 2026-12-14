@@ -1,0 +1,15 @@
+{
+  "model": "claude-sonnet-5-5",
+  "findings": [],
+  "summary": "The Doppler rule now uses the same `(?:\\\\[nrt]|\\b)(…)\\b` shape as the other provider rules, with the token in capture group 1. I found no problems. The unit-test case and the fixture line (`{{fake:doppler}}` exists in `tests/common/mod.rs`) are consistent with the existing harness.",
+  "usage": {
+    "input": 7661,
+    "output": 858,
+    "cache_read": 27329,
+    "cache_write": 3891,
+    "calls": 4,
+    "tool_calls": 5
+  },
+  "cost_usd": 0.0363624,
+  "seconds": 6.76243385
+}

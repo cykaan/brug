@@ -1,0 +1,24 @@
+{
+  "model": "claude-opus-5-5",
+  "findings": [
+    {
+      "file": "skills/unslop-anything/scripts/detect.js",
+      "line": 3123,
+      "severity": "bug",
+      "title": "Keeping the case of unquoted values brings back a clickable-div false positive for ROLE=BUTTON",
+      "body": "`lowerHtmlNames` is also called by clickable-div (line 7318), img-no-alt and placeholder-label, so this change affects all of them, not only accent-word. Before this PR, an all-caps unquoted value like `ROLE=BUTTON` was lowercased along with the names. Now the `=\\s*[^\\s\"'=<>`]+` branch leaves it as it is. clickable-div checks the role with a case-sensitive regex (`role\\s*=\\s*[\"'{`]*\\s*(?:button|link|...)`, line 7416), so an all-caps unquoted role no longer counts as an interactive role. That is the case of HTML written entirely in capitals, which this series of fixes is meant to support. Browsers treat ARIA role tokens without regard to case, so this is a false positive. Possible fixes: make the role check in clickable-div case-insensitive (img-no-alt's role and aria-hidden checks already use `/i`), or keep the values unchanged only in accent-word. Either way, add a test with an unquoted capitalised role.",
+      "example": "In index.html, `<DIV ONCLICK=\"openMenu()\" ROLE=BUTTON TABINDEX=0>Menu</DIV>`: before this PR the code became `role=button tabindex=0` and clickable-div stayed quiet. After it, the code keeps `role=BUTTON`, the role regex does not match, and clickable-div reports line 1."
+    }
+  ],
+  "summary": "The accent-word change does what it says, and the new test covers it. But the new rule in `lowerHtmlNames` that unquoted values keep their case also applies to clickable-div. In an HTML file, an all-caps unquoted role value no longer clears that rule.",
+  "usage": {
+    "input": 89691,
+    "output": 3962,
+    "cache_read": 45941,
+    "cache_write": 6563,
+    "calls": 8,
+    "tool_calls": 9
+  },
+  "cost_usd": 0.4800072,
+  "seconds": 43.62393717
+}

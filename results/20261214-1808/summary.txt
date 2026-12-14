@@ -1,0 +1,6 @@
+claude-haiku-5-5 skills=true found 8/14 known bugs, 2 other findings, $0.0506
+claude-haiku-5-5 skills=false found 4/14 known bugs, 3 other findings, $0.0533
+claude-sonnet-5-5 skills=true found 6/14 known bugs, 5 other findings, $0.7200
+claude-sonnet-5-5 skills=false found 0/14 known bugs, 3 other findings, $0.6050
+claude-opus-5-5 skills=true found 10/14 known bugs, 4 other findings, $2.8161
+claude-opus-5-5 skills=false found 5/14 known bugs, 7 other findings, $2.8360
