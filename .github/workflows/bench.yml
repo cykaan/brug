@@ -34,22 +34,23 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          only="${{ inputs.only }}"
-          for m in ${{ inputs.models }}; do
-            for s in skills no-skills; do
-              flag=""; [ "$s" = no-skills ] && flag="--no-skills"
-              ./target/release/brug bench --repos repos --out "out/$m-$s" --model "$m" $flag ${only:+--only "$only"} | tee -a out/summary.txt
-            done
-          done
+          git fetch -q --depth 1 origin main
+          mkdir -p old && git archive FETCH_HEAD skills | tar -x -C old
+          b=./target/release/brug
+          $b bench --repos repos --out out/old --skills old/skills | tee -a out-summary.txt
+          $b bench --repos repos --out out/new --skills skills | tee -a out-summary.txt
+          git clone -q https://github.com/cykaan/kimilti repos/kimilti
+          git clone -q https://github.com/cykaan/brug repos/brug
+          $b review --repo repos/kimilti --base 1e72fb9^ --head 1e72fb9 --title "ci: brug reviews every push and pull request" --skills skills --json > out/new/push-kimilti.json
+          $b review --repo repos/brug --base 3ab2827^ --head 3ab2827 --title "Review pushes too: one comment on the last commit, none when nothing is found" --skills skills --json > out/new/push-brug.json
+          mv out-summary.txt out/summary.txt
       - name: Save the results
         if: always()
         run: |
           git config user.name "brug bench"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           stamp=$(date -u +%Y%m%d-%H%M)
-          mkdir -p "results/$stamp" && cp -r out/* "results/$stamp/" 2>/dev/null || true
-          git fetch -q origin results || true
-          git switch -q -c results-new
-          git add -f results
-          git commit -q -m "bench $stamp" || exit 0
-          git push -q origin HEAD:results --force-with-lease=results || git push -q origin HEAD:refs/heads/results
+          git fetch -q origin results
+          git worktree add -q -b results-new ../results FETCH_HEAD
+          mkdir -p "../results/results/$stamp" && cp -r out/* "../results/results/$stamp/"
+          cd ../results && git add -f results && git commit -q -m "bench $stamp" && git push -q origin HEAD:results
