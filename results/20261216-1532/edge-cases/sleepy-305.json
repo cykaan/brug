@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The change makes the home folder print as `~` in `tilde` and unquoted in `shell_path`, which fixes the `~/''` output in the morning report's Keep and Discard commands. I found no bug that a real caller can reach.",
+  "usage": {
+    "input": 5080,
+    "output": 1828,
+    "cache_read": 28068,
+    "cache_write": 7077,
+    "calls": 3,
+    "tool_calls": 2
+  },
+  "cost_usd": 0.0025873050000000002,
+  "seconds": 10.132520024,
+  "cut": false
+}

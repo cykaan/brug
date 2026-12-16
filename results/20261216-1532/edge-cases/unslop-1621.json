@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The change lowers HTML tag and attribute names before the static-badge rule runs, which keeps offsets intact. But the helper it relies on skips any name with a lowercase letter, so mixed-case HTML names such as `Class` still miss the badge. One new test assertion also compares two results rather than pinning the expected finding.",
+  "usage": {
+    "input": 4077,
+    "output": 3519,
+    "cache_read": 19714,
+    "cache_write": 2900,
+    "calls": 3,
+    "tool_calls": 5
+  },
+  "cost_usd": 0.00272684,
+  "seconds": 17.570311785,
+  "cut": false
+}

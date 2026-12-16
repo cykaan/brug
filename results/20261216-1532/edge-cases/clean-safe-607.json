@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The Doppler rule now accepts an optional escaped \\n, \\r or \\t before the token, the same way the other provider rules do, and captures only the token as group 1. I found no problems: the new regex matches the intended escaped input, the snippet keeps the escape out of the masked value, and the unit test loop and fixture line cover the new case.",
+  "usage": {
+    "input": 8615,
+    "output": 2181,
+    "cache_read": 22556,
+    "cache_write": 4321,
+    "calls": 3,
+    "tool_calls": 4
+  },
+  "cost_usd": 0.002717685,
+  "seconds": 10.695106275,
+  "cut": false
+}

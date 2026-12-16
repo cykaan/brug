@@ -1,0 +1,228 @@
+{
+  "cases": [
+    {
+      "case": "safe-608",
+      "cost_usd": 0.00618221,
+      "found": [
+        "case",
+        "statement",
+        "subscript"
+      ],
+      "known": 4,
+      "other_findings": 1,
+      "seconds": 22.567750488,
+      "usage": {
+        "cache_read": 27486,
+        "cache_write": 9162,
+        "calls": 4,
+        "input": 24116,
+        "output": 4701,
+        "tool_calls": 5
+      }
+    },
+    {
+      "case": "unslop-1618",
+      "cost_usd": 0.0055993250000000005,
+      "found": [],
+      "known": 1,
+      "other_findings": 1,
+      "seconds": 26.200604405,
+      "usage": {
+        "cache_read": 35610,
+        "cache_write": 3105,
+        "calls": 5,
+        "input": 22046,
+        "output": 5301,
+        "tool_calls": 8
+      }
+    },
+    {
+      "case": "unslop-1619a",
+      "cost_usd": 0.00499484,
+      "found": [
+        "mixed-class"
+      ],
+      "known": 3,
+      "other_findings": 0,
+      "seconds": 23.754360414,
+      "usage": {
+        "cache_read": 35414,
+        "cache_write": 3056,
+        "calls": 5,
+        "input": 18052,
+        "output": 4907,
+        "tool_calls": 5
+      }
+    },
+    {
+      "case": "unslop-1619b",
+      "cost_usd": 0.004299530000000001,
+      "found": [
+        "data-class"
+      ],
+      "known": 3,
+      "other_findings": 1,
+      "seconds": 31.350770313,
+      "usage": {
+        "cache_read": 4638,
+        "cache_write": 6118,
+        "calls": 1,
+        "input": 4,
+        "output": 6976,
+        "tool_calls": 0
+      }
+    },
+    {
+      "case": "unslop-1621",
+      "cost_usd": 0.00272684,
+      "found": [],
+      "known": 1,
+      "other_findings": 0,
+      "seconds": 17.570311785,
+      "usage": {
+        "cache_read": 19714,
+        "cache_write": 2900,
+        "calls": 3,
+        "input": 4077,
+        "output": 3519,
+        "tool_calls": 5
+      }
+    },
+    {
+      "case": "sleepy-305",
+      "cost_usd": 0.0025873050000000002,
+      "found": [],
+      "known": 1,
+      "other_findings": 0,
+      "seconds": 10.132520024,
+      "usage": {
+        "cache_read": 28068,
+        "cache_write": 7077,
+        "calls": 3,
+        "input": 5080,
+        "output": 1828,
+        "tool_calls": 2
+      }
+    },
+    {
+      "case": "sleepy-307",
+      "cost_usd": 0.006033555,
+      "found": [
+        "ci-agent"
+      ],
+      "known": 1,
+      "other_findings": 0,
+      "seconds": 15.228426932,
+      "usage": {
+        "cache_read": 66733,
+        "cache_write": 7781,
+        "calls": 6,
+        "input": 29701,
+        "output": 2847,
+        "tool_calls": 7
+      }
+    },
+    {
+      "case": "clean-safe-605",
+      "cost_usd": 0.004867015000000001,
+      "found": [],
+      "known": 0,
+      "other_findings": 0,
+      "seconds": 11.339465078,
+      "usage": {
+        "cache_read": 39874,
+        "cache_write": 4171,
+        "calls": 5,
+        "input": 28619,
+        "output": 2170,
+        "tool_calls": 6
+      }
+    },
+    {
+      "case": "clean-safe-606",
+      "cost_usd": 0.004482265,
+      "found": [],
+      "known": 0,
+      "other_findings": 0,
+      "seconds": 10.151926076,
+      "usage": {
+        "cache_read": 31269,
+        "cache_write": 4239,
+        "calls": 4,
+        "input": 26547,
+        "output": 1970,
+        "tool_calls": 4
+      }
+    },
+    {
+      "case": "clean-safe-607",
+      "cost_usd": 0.002717685,
+      "found": [],
+      "known": 0,
+      "other_findings": 0,
+      "seconds": 10.695106275,
+      "usage": {
+        "cache_read": 22556,
+        "cache_write": 4321,
+        "calls": 3,
+        "input": 8615,
+        "output": 2181,
+        "tool_calls": 4
+      }
+    },
+    {
+      "case": "clean-unslop-1620",
+      "cost_usd": 0.002677385,
+      "found": [],
+      "known": 0,
+      "other_findings": 1,
+      "seconds": 17.706182309,
+      "usage": {
+        "cache_read": 20276,
+        "cache_write": 3181,
+        "calls": 3,
+        "input": 3300,
+        "output": 3494,
+        "tool_calls": 3
+      }
+    },
+    {
+      "case": "clean-sleepy-306",
+      "cost_usd": 0.00218001,
+      "found": [],
+      "known": 0,
+      "other_findings": 0,
+      "seconds": 6.885408261,
+      "usage": {
+        "cache_read": 28926,
+        "cache_write": 7506,
+        "calls": 3,
+        "input": 2790,
+        "output": 1347,
+        "tool_calls": 2
+      }
+    },
+    {
+      "case": "clean-sleepy-308",
+      "cost_usd": 0.006884090000000001,
+      "found": [],
+      "known": 0,
+      "other_findings": 0,
+      "seconds": 14.130393812,
+      "usage": {
+        "cache_read": 122014,
+        "cache_write": 12130,
+        "calls": 8,
+        "input": 29107,
+        "output": 2474,
+        "tool_calls": 10
+      }
+    }
+  ],
+  "cost_usd": 0.056232055,
+  "known_bugs": 14,
+  "known_bugs_found": 6,
+  "model": "claude-haiku-5-5",
+  "other_findings": 4,
+  "skills": true
+}

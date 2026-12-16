@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The change extends the Postman API key rule to accept a key right after an escaped \\n, \\r or \\t, using the same prefix form as the other provider rules. I checked the new regex, the added unit test, the fixture line and the shared fake-value generator, and found no problems.",
+  "usage": {
+    "input": 26547,
+    "output": 1970,
+    "cache_read": 31269,
+    "cache_write": 4239,
+    "calls": 4,
+    "tool_calls": 4
+  },
+  "cost_usd": 0.004482265,
+  "seconds": 10.151926076,
+  "cut": false
+}

@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [
+    {
+      "file": "src/rules/code.rs",
+      "line": 1226,
+      "severity": "bug",
+      "title": "A safe token is reported when a later statement on the same line calls rand()",
+      "body": "The PHP pattern joins the name and the generator with `[^\\n]*`, which runs past a `;`. So a secret name in one statement is paired with an unrelated `rand(` in a second statement on the same line. The exemption is anchored at the name, so it does not help either. The same shape appears in the js_py rule, but this new PHP rule is what introduces it for PHP files.",
+      "example": "`$token = bin2hex(random_bytes(16)); $pick = mt_rand(1, 6);` The token is generated with random_bytes(), which is safe, but the rule reports line 1 because `mt_rand(` appears later on the line. Expected: no finding on this line."
+    },
+    {
+      "file": "src/rules/code.rs",
+      "line": 1226,
+      "severity": "missed_case",
+      "title": "Uppercase PHP generator names are not matched",
+      "body": "PHP function names are case-insensitive, but the generator alternation `(?:mt_rand|rand|uniqid|lcg_value|str_shuffle)` is case-sensitive. Only the name part uses `(?i:...)`. The fixture has no uppercase case, so this gap is not tested.",
+      "example": "`$resetToken = MT_RAND(100000, 999999);` or `$otp = Rand(1000, 9999);` The rule reports nothing. PHP runs both, so both should be reported."
+    }
+  ],
+  "summary": "The new PHP `code.insecure-random` rule catches the five PHP generators on a secret-named line, and the fixture covers them. Two gaps: the rule reports a safe token when a later statement on the same line calls `rand()`, and it misses uppercase PHP function names, which PHP accepts.",
+  "usage": {
+    "input": 24116,
+    "output": 4701,
+    "cache_read": 27486,
+    "cache_write": 9162,
+    "calls": 4,
+    "tool_calls": 5
+  },
+  "cost_usd": 0.00618221,
+  "seconds": 22.567750488,
+  "cut": false
+}

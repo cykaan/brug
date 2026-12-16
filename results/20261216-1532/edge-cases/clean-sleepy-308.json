@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The change prints a reserve percent as the user set it (12.5 stays 12.5, 20 stays 20) through a new util::set_percent helper, at the four night.rs sites, the schedule summary and the usage line. I found no bugs. Imports are in place in night.rs, schedule.rs and usage.rs, and the range checks in config.rs and main.rs reject NaN, so the helper never sees a value it would print oddly. No remaining reserve format string still rounds with :.0.",
+  "usage": {
+    "input": 29107,
+    "output": 2474,
+    "cache_read": 122014,
+    "cache_write": 12130,
+    "calls": 8,
+    "tool_calls": 10
+  },
+  "cost_usd": 0.006884090000000001,
+  "seconds": 14.130393812,
+  "cut": false
+}

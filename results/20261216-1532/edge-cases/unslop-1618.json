@@ -1,0 +1,25 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [
+    {
+      "file": "skills/unslop-anything/scripts/detect.js",
+      "line": 3120,
+      "severity": "bug",
+      "title": "lowerHtmlNames also lowers unquoted attribute values, so a class value in capitals is read as a card class",
+      "body": "The helper's comment says to lower names written in capitals 'outside the quoted values'. The replacement at line 3119-3120 treats every non-quoted run (`[^\"']+`) as names, so an unquoted value such as `class=CARD` is lowered to `class=card`. In HTML the class `CARD` is a different class from `card`, and the nested-cards rule now reads it as Bootstrap's card. Example: in an .html file, `<DIV CLASS=CARD><DIV CLASS=CARD>x</DIV></DIV>` now reports nested-cards, but before this change it did not, because `CARD` is not the class `card`. The fix is to lower only the tag name and the attribute-name positions (the words before `=` or standing alone), and leave the text after `=` alone. This helper is shared with img-no-alt and the other two callers, so the same fix covers them. Note that this part of the helper predates this diff; the diff makes it matter for nested-cards.",
+      "example": ""
+    }
+  ],
+  "summary": "The change routes nested-cards through lowerHtmlNames so upper-case tag and attribute names match. The new test fails without the change and the rest of the path checks out. One gap: the shared helper also lowers unquoted attribute values, which the helper's own comment says it should leave alone, and that can create a false nested-card hit.",
+  "usage": {
+    "input": 22046,
+    "output": 5301,
+    "cache_read": 35610,
+    "cache_write": 3105,
+    "calls": 5,
+    "tool_calls": 8
+  },
+  "cost_usd": 0.0055993250000000005,
+  "seconds": 26.200604405,
+  "cut": false
+}

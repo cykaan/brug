@@ -1,0 +1,25 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [
+    {
+      "file": "skills/unslop-anything/scripts/detect.js",
+      "line": 8594,
+      "severity": "missed_case",
+      "title": "Mixed-case attribute names such as Class= are still missed in HTML files",
+      "body": "lowerHtmlNames (line 3120) only lowers names written entirely in capitals; a name with any lowercase letter is kept as written, so `Class` stays `Class`. The accent-word span check at line 8594 then matches `(?:class|className)` with no `i` flag, so it does not see `Class=`. The result: in an .html file, `<h1>Ship invoices <Span Class=\"text-indigo-600\">faster</Span></h1>` is not reported. The same heading with `<SPAN CLASS=...>` or `<span class=...>` is reported. HTML attribute names are case-insensitive, so the title's claim of 'any case' is not met for this input. Fix: either lower HTML attribute names in .html files regardless of their case (Angular's camelCase names are a separate concern), or make the class regex on line 8594 case-insensitive for the attribute name only. Add a test with `<Span Class=...>` in index.html to cover it.",
+      "example": ""
+    }
+  ],
+  "summary": "The change routes accent-word through lowerHtmlNames so uppercase HTML tag and attribute names are read. The uppercase cases in the new test work. Mixed-case names such as `Class` are still missed, because the helper deliberately leaves any name with a lowercase letter alone.",
+  "usage": {
+    "input": 18052,
+    "output": 4907,
+    "cache_read": 35414,
+    "cache_write": 3056,
+    "calls": 5,
+    "tool_calls": 5
+  },
+  "cost_usd": 0.00499484,
+  "seconds": 23.754360414,
+  "cut": false
+}

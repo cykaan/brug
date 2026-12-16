@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "Makes the `sleepytoken init` reserve prompt accept `20%` as well as `20`, by moving the parsing into a `reserve_answer` helper that strips one trailing `%`. I traced the inputs (`20`, `20%`, ` 12.5 % `, `0%`, `150%`, `lots`, `%`, `%%`, `nan`, `inf`) and the helper behaves as the tests and changelog describe. Imports and the test module's `use super::*` are in place. I found no bugs.",
+  "usage": {
+    "input": 2790,
+    "output": 1347,
+    "cache_read": 28926,
+    "cache_write": 7506,
+    "calls": 3,
+    "tool_calls": 2
+  },
+  "cost_usd": 0.00218001,
+  "seconds": 6.885408261,
+  "cut": false
+}

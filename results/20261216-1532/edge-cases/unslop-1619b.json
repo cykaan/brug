@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [
+    {
+      "file": "skills/unslop-anything/scripts/detect.js",
+      "line": 8597,
+      "severity": "bug",
+      "title": "Case-insensitive class regex also changes JSX/TSX results",
+      "body": "The class regex gained the `i` flag: `/(?:class|className)\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|\\{)/i`. lowerHtmlNames only runs for .html, .htm, .twig, .njk, .liquid, .hbs, .handlebars and .ejs files, so for every other file the flag is the only change. In JSX, React does not treat `CLASS=` or `ClassName=` as a class, and it does not apply them to the DOM. The rule now counts them anyway, so a colored phrase inside a heading can be reported when the author wrote a non-class attribute. The flag also lets `data-CLASS=` match, the same false positive the lowercase form already had.",
+      "example": "A.tsx contains: `<h1>Ship invoices <span CLASS=\"text-indigo-600\">faster</span></h1>`. Before the change: no finding, because `CLASS` did not match. After: accent-word reports line 1, though React ignores `CLASS` and nothing is colored. Fix: keep the regex case-sensitive and rely on lowerHtmlNames for HTML files, or make the `i` flag apply only where the file is HTML. Add a test that a .tsx file with `CLASS=` stays quiet."
+    },
+    {
+      "file": "test/detect.test.js",
+      "line": 13872,
+      "severity": "test",
+      "title": "Mixed-case class test passes through lowercasing, not the new flag",
+      "body": "The test `<span ClAsS=...>` uses index.html, so lowerHtmlNames lowers the name before the regex runs. The `i` flag is not what makes this pass, so the test does not cover the flag change. No test checks the flag outside HTML, which is why the JSX false positive above is not caught. Add a .tsx case with `CLASS=` expecting [] (or whatever the intended result is).",
+      "example": ""
+    }
+  ],
+  "summary": "The change routes accent-word through lowerHtmlNames for HTML-like files and makes the class-attribute regex case-insensitive. The HTML path and the new tests look right. The case-insensitive flag, though, also applies to JSX/TSX files, where it changes results and no test covers it.",
+  "usage": {
+    "input": 4,
+    "output": 6976,
+    "cache_read": 4638,
+    "cache_write": 6118,
+    "calls": 1,
+    "tool_calls": 0
+  },
+  "cost_usd": 0.004299530000000001,
+  "seconds": 31.350770313,
+  "cut": false
+}
