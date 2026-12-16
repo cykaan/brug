@@ -1,0 +1,25 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [
+    {
+      "file": "src/util.rs",
+      "line": 36,
+      "severity": "missed_case",
+      "title": "A relative folder named `~` is now left unquoted and expands to the home folder",
+      "body": "`tilde` only shortens paths that start with the home folder, so a relative path whose text is `~` is returned as `~` unchanged. The new early return in `shell_path` (`if short == \"~\" { return short; }`) then leaves it unquoted. A shell expands an unquoted `~` to the home folder, so a command built for `./~` (or `Path::new(\"~\")`) would act on the home folder. Before this change the same input gave `'~'`, which is correct. The check should use the real path, not the string: only quote-free `~` when `path` equals the home folder. Otherwise fall through to quoting. Callers (`report.rs` `shell_path(repo)` and `shell_path(&t.dir)`) are mostly fed absolute paths from `canonicalize` or `current_dir().join`, so this is unlikely in practice. The new test also does not cover it.",
+      "example": "shell_path(Path::new(\"~\")) returns `~` now, and `git -C ~ worktree remove ...` in the morning report runs against $HOME. Before the change it returned `'~'`."
+    }
+  ],
+  "summary": "The home-folder fix works for absolute paths: `tilde` returns `~` and `shell_path` returns it unquoted, and `expand` reads it back. One edge case from the new `shell_path` early return looks wrong for a relative path literally named `~`. Reachability is low because callers mostly pass absolute paths.",
+  "usage": {
+    "input": 6057,
+    "output": 2297,
+    "cache_read": 25977,
+    "cache_write": 7077,
+    "calls": 3,
+    "tool_calls": 3
+  },
+  "cost_usd": 0.0028985950000000003,
+  "seconds": 12.966048319,
+  "cut": false
+}

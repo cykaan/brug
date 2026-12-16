@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The change moves the Postman API key regex onto the same escaped-newline prefix and capture-group shape as the other provider rules. I checked the capture group against the secret-family redaction path in src/rules.rs, the fake:postman fixture generator in tests/common/mod.rs, the new unit case, and the EXPECTED line. I found no bugs.",
+  "usage": {
+    "input": 56851,
+    "output": 3310,
+    "cache_read": 61553,
+    "cache_write": 4239,
+    "calls": 8,
+    "tool_calls": 9
+  },
+  "cost_usd": 0.008485505,
+  "seconds": 17.901203363,
+  "cut": false
+}

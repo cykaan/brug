@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [
+    {
+      "file": "tests/errors.rs",
+      "line": 117,
+      "severity": "bug",
+      "title": "New test fails on a machine or CI runner with no coding agent on PATH",
+      "body": "`reserve_takes_a_percent_sign` runs `run --dry-run --for 1m --reserve 20%` and asserts exit success. In `src/night.rs` `run()`, the start message is emitted, then `runnable` is built from agents with a path on PATH. If it is empty, the code bails with `no coding agent found on PATH (looked for claude, codex, ...)` and exits 1, even in dry-run. The test sets only SLEEPYTOKEN_HOME, HOME and NO_COLOR; it does not set PATH. The workflow `.github/workflows/ci.yml` runs `cargo test --locked` on a stock runner that has no claude or codex, so the first assertion fails in CI. Other tests in the repo (tests/agents_flag.rs) control PATH for this reason. Fix: put a stand-in executable named `claude` (or whichever agent the test needs) in a temp dir and set PATH to it, or drop the success assertion and only check that stderr does not contain `is not a percent`, and that the summary line in stdout has `reserve 20%` once the agent check is satisfied.",
+      "example": ""
+    },
+    {
+      "file": "tests/errors.rs",
+      "line": 124,
+      "severity": "missed_case",
+      "title": "The `reserve 20%` check depends on the dry-run summary being on stdout",
+      "body": "The test asserts `stdout.contains(\"reserve 20%\")`. That text comes from `Schedule::summary_line` and is written through `log.emit` in `night::run`. The test does not check which stream `log.emit` writes to. This may be right, but it is not verified here. If the start line goes to stderr, the assertion fails. Check where `Log::emit` prints in dry-run mode before relying on stdout.",
+      "example": ""
+    }
+  ],
+  "summary": "The `--reserve` percent parser is small and correct for `20`, `20%`, `20 %` and `lots`. The new test is likely to fail in CI, because its success assertion depends on a coding agent being on PATH, which the CI runner does not have.",
+  "usage": {
+    "input": 54661,
+    "output": 3576,
+    "cache_read": 85995,
+    "cache_write": 7781,
+    "calls": 8,
+    "tool_calls": 10
+  },
+  "cost_usd": 0.009086674999999999,
+  "seconds": 18.751987641,
+  "cut": false
+}

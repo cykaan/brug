@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "Changes the Twilio API key rule to accept an escaped \\n, \\r or \\t before the key, matching the other provider rules, and adds a unit case and a fixture line. I checked the new regex against the escaped fixture, the lookalike and the existing `{{fake:twilio}}` helper, and found no problems.",
+  "usage": {
+    "input": 4857,
+    "output": 1621,
+    "cache_read": 12053,
+    "cache_write": 4171,
+    "calls": 2,
+    "tool_calls": 2
+  },
+  "cost_usd": 0.001938105,
+  "seconds": 7.668463695,
+  "cut": false
+}

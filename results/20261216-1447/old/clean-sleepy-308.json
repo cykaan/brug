@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The change shows a reserve with set_percent in every place that printed it with {:.0}: the night log, the mid-run stop, the reserved-outcome message, the summary line, and usage_line (used by status). I found no call site still rounding a reserve, and the util import is present in each changed file. set_percent keeps 20 as 20 and 12.5 as 12.5, and the new tests cover both. I found no bugs.",
+  "usage": {
+    "input": 13193,
+    "output": 1754,
+    "cache_read": 52154,
+    "cache_write": 12130,
+    "calls": 4,
+    "tool_calls": 4
+  },
+  "cost_usd": 0.00423409,
+  "seconds": 9.143464894,
+  "cut": false
+}

@@ -1,0 +1,25 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [
+    {
+      "file": "src/util.rs",
+      "line": 36,
+      "severity": "bug",
+      "title": "shell_path returns a bare `~` for a relative folder named `~`, which the shell then expands to home",
+      "body": "`shell_path` now returns early when `tilde(path) == \"~\"`. But `tilde` also returns `\"~\"` for any path that does not start with the home folder, including a relative path whose name is `~`, because `path.display()` prints it unchanged. Example: `shell_path(Path::new(\"~\"))`. Before this PR, `tilde` gave `~`, the rest `~` was not plain, so the result was `'~'`, which a shell does not expand. Now the early return gives a bare `~`, which a shell pastes as the home folder. The Keep/Discard commands in report.rs (lines 280-281) would then act on the wrong folder. The same ambiguity already existed for `~/x` in `tilde`, but the new early return is what turns the literal `~` into a live expansion. Fix: check whether the path is actually the home folder (for example `path == home()` or `path.strip_prefix(&home)` succeeds with an empty rest) rather than testing the string, and only return a bare `~` in that case. Add an assertion such as `assert_eq!(shell_path(Path::new(\"~\")), \"'~'\")` to the test.",
+      "example": ""
+    }
+  ],
+  "summary": "The home-folder change is right for the real home path and its round trip with expand. One regression: a relative path named `~` now gets printed unquoted by shell_path, and a shell would expand it to the home folder.",
+  "usage": {
+    "input": 1804,
+    "output": 1526,
+    "cache_read": 15047,
+    "cache_write": 7077,
+    "calls": 2,
+    "tool_calls": 1
+  },
+  "cost_usd": 0.001978495,
+  "seconds": 7.615117534,
+  "cut": false
+}

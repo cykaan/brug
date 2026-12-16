@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The Doppler rule now accepts an escaped \\n, \\r or \\t before the token, and the capture group keeps the escape out of the masked value. I checked the new pattern, the unit test, the fixture line and the expected-findings entry, and found no problems.",
+  "usage": {
+    "input": 32042,
+    "output": 3295,
+    "cache_read": 37209,
+    "cache_write": 4321,
+    "calls": 5,
+    "tool_calls": 7
+  },
+  "cost_usd": 0.0057639150000000005,
+  "seconds": 16.02177152,
+  "cut": false
+}

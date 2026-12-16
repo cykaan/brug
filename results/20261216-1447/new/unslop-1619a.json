@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The change routes accent-word through lowerHtmlNames so that all-caps tag and attribute names match. The new test covers the all-caps case. One gap remains: a mixed-case attribute name such as Class is not lowered, so the accent is missed.",
+  "usage": {
+    "input": 11380,
+    "output": 5067,
+    "cache_read": 25108,
+    "cache_write": 3056,
+    "calls": 4,
+    "tool_calls": 4
+  },
+  "cost_usd": 0.00430458,
+  "seconds": 24.599314275,
+  "cut": false
+}

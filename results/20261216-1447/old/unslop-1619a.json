@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "I found no problems that I could show with a concrete input. The change routes accent-word through lowerHtmlNames, which already runs for the other HTML-file rules. The new test would fail on the old code: the uppercase CLASS= and SPAN/EM tags would not match, so no accent would be reported.",
+  "usage": {
+    "input": 4585,
+    "output": 4146,
+    "cache_read": 17935,
+    "cache_write": 3056,
+    "calls": 3,
+    "tool_calls": 4
+  },
+  "cost_usd": 0.00309285,
+  "seconds": 20.137741773,
+  "cut": false
+}

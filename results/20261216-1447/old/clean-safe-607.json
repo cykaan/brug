@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The change wraps the Doppler token in a capture group behind the same `(?:\\\\[nrt]|\\b)` prefix the other provider rules use, so a token after an escaped \\n, \\r or \\t is now found. I checked the engine's masking (the last capture group is the secret), the surrounding boundary and length behaviour, the unit test table and the new fixture line. I found no problems.",
+  "usage": {
+    "input": 76790,
+    "output": 3947,
+    "cache_read": 70037,
+    "cache_write": 4321,
+    "calls": 9,
+    "tool_calls": 13
+  },
+  "cost_usd": 0.010892995,
+  "seconds": 19.904883161,
+  "cut": false
+}

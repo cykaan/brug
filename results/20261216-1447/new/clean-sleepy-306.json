@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The change makes the `init` reserve prompt accept a trailing `%`, like `20%`, by parsing the value through a new `reserve_answer` helper. I traced the parsing for `20`, `20%`, ` 12.5 % `, `0%`, `%`, `150%`, `lots` and `-5%`, and each gives the intended result or error. The existing `with_context` and `bail` calls already compile in this file, and the new unit test's expected error strings match what anyhow's `to_string` returns. I found no bugs.",
+  "usage": {
+    "input": 4,
+    "output": 1030,
+    "cache_read": 3985,
+    "cache_write": 7506,
+    "calls": 1,
+    "tool_calls": 0
+  },
+  "cost_usd": 0.0014935,
+  "seconds": 4.832991962,
+  "cut": false
+}

@@ -1,0 +1,2 @@
+claude-haiku-5-5 skills=true found 8/14 known bugs, 4 other findings, $0.0635
+claude-haiku-5-5 skills=true found 7/14 known bugs, 3 other findings, $0.0644

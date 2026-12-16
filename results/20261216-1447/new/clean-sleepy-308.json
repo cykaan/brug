@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The change adds util::set_percent and uses it for every place that printed a reserve with `{:.0}`: the night's idle lines, the live low-usage reason, the Reserved outcome, the schedule summary line and usage_line. I found no remaining rounded reserve output and no bug in the new helper. Whole numbers still print without decimals, and fractional values print as written.",
+  "usage": {
+    "input": 4704,
+    "output": 1395,
+    "cache_read": 36215,
+    "cache_write": 12130,
+    "calls": 3,
+    "tool_calls": 3
+  },
+  "cost_usd": 0.0030463,
+  "seconds": 7.204114213,
+  "cut": false
+}

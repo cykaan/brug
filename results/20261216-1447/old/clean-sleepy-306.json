@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The change moves the init reserve parsing into `reserve_answer`, which strips one trailing `%` before parsing. I traced `20`, `20%`, ` 12.5 % `, `0%`, `150%`, `lots`, and `%`, and the results and error messages match the new test and the old behaviour. `bail` and `Context` are already imported, and the function has no name clash. I found no bugs.",
+  "usage": {
+    "input": 1645,
+    "output": 1270,
+    "cache_read": 15388,
+    "cache_write": 7506,
+    "calls": 2,
+    "tool_calls": 1
+  },
+  "cost_usd": 0.00189163,
+  "seconds": 6.350707304,
+  "cut": false
+}

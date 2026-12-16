@@ -1,0 +1,25 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [
+    {
+      "file": "skills/unslop-anything/scripts/detect.js",
+      "line": 8597,
+      "severity": "bug",
+      "title": "Case-insensitive class match also matches data-Class= (new false positive)",
+      "body": "The `classes` regex gained the `i` flag, but it still has no left boundary and it is not limited to the tag's own attributes. So `Class=` inside `data-Class=` matches. lowerHtmlNames does not lower `data-Class` because the name contains lowercase letters, so the name reaches the regex as written. Before this change, `data-Class=\"...\"` did not match, because the regex was case-sensitive. Now it does, and the color class in that data attribute is taken as the span's class. The same problem already exists for lowercase `data-class=`, and this change extends it to mixed case. Example: `<h1>Ship invoices <span data-Class=\"text-indigo-600\">faster</span></h1>` in index.html. Now the rule reports line 1. It should be quiet, because data-Class is not the class attribute. The fix is to check the attribute with `ownTagAttributeScanner(attrs, ...)`, as the moduleClass line does two lines below, or to add a left boundary such as `(?<![\\w-])` before `(?:class|className)`. A test with `data-Class` or `data-class` on a span, expecting no finding, would catch this. The new test only covers the real `ClAsS` attribute.",
+      "example": ""
+    }
+  ],
+  "summary": "The change makes accent-word read class names in any case, which fixes the CLASS/ClAsS cases. But the added /i flag also lets the class check match a data-* attribute whose name is mixed case, which is a new false positive.",
+  "usage": {
+    "input": 47098,
+    "output": 11654,
+    "cache_read": 34294,
+    "cache_write": 6118,
+    "calls": 4,
+    "tool_calls": 5
+  },
+  "cost_usd": 0.01164449,
+  "seconds": 52.950888785,
+  "cut": false
+}

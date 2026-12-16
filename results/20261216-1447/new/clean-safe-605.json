@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The Twilio rule now accepts an escaped \\n, \\r or \\t before the SK token, matching the other provider rules. I found no bugs. The new unit case and the fixture line both exercise the change, and the lookalikes stay quiet under the new pattern.",
+  "usage": {
+    "input": 20138,
+    "output": 2385,
+    "cache_read": 28453,
+    "cache_write": 4171,
+    "calls": 4,
+    "tool_calls": 4
+  },
+  "cost_usd": 0.0040122050000000005,
+  "seconds": 12.133259609,
+  "cut": false
+}

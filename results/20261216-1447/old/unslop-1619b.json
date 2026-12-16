@@ -1,0 +1,25 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [
+    {
+      "file": "skills/unslop-anything/scripts/detect.js",
+      "line": 8597,
+      "severity": "bug",
+      "title": "Case-insensitive class match also reads data-CLASS as class",
+      "body": "The class regex `/(?:class|className)\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|\\{)/i` has no left boundary, so it matches inside `data-class=`. The old regex already did this for lowercase `data-class`. The new `i` flag, together with lowerHtmlNames turning `data-CLASS` into `data-class`, makes the uppercase spelling take the same false path. The test list does not cover data-* names, so nothing catches it. Fix: require a boundary before the name, for example `(?<![\\w-])(?:class|className)\\s*=`. Keep the `/i` flag only if it is needed for the `ClAsS` case in the new test.",
+      "example": "<h1>Ship invoices <span DATA-CLASS=\"text-indigo-600\">faster</span></h1> in index.html. The span has no class, but the regex reads text-indigo-600 as its class, so accent-word reports line 1. It should report nothing."
+    }
+  ],
+  "summary": "The change lowers HTML tag and attribute names and makes the accent class check case-insensitive. The unquoted-value fix works for the new test. One false positive is reachable through the new case-insensitive class match: a `data-class` attribute is read as `class`.",
+  "usage": {
+    "input": 23382,
+    "output": 9549,
+    "cache_read": 24059,
+    "cache_write": 6118,
+    "calls": 3,
+    "tool_calls": 3
+  },
+  "cost_usd": 0.008118040000000002,
+  "seconds": 44.388663033,
+  "cut": false
+}

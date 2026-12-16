@@ -1,0 +1,25 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [
+    {
+      "file": ".github/workflows/brug.yml",
+      "line": 26,
+      "severity": "nit",
+      "title": "Action pinned to a branch while it receives secrets",
+      "body": "`uses: cykaan/brug@main` follows whatever is on main of that repo at run time. This job passes `ANTHROPIC_API_KEY` and `BRUG_PRIVATE_KEY` to it and has `pull-requests: write`. Any later push to cykaan/brug changes what runs here, with no review in this repo. Pin to a tag or a full commit SHA and let Dependabot or a manual edit bump it. This is a hardening point, not a bug in the workflow itself.",
+      "example": ""
+    }
+  ],
+  "summary": "Adds a workflow that runs the brug review action on pushes to main and on same-repo pull requests. The fork guard and draft check are correct. The only concern is that the action is pinned to a moving branch while it receives secrets and write access.",
+  "usage": {
+    "input": 880,
+    "output": 1155,
+    "cache_read": 8721,
+    "cache_write": 751,
+    "calls": 2,
+    "tool_calls": 2
+  },
+  "cost_usd": 0.0008465850000000001,
+  "seconds": 6.034921606,
+  "cut": false
+}

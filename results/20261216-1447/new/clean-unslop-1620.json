@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The change runs decorative-numbering over HTML with all-caps tag and attribute names lowered, using the existing lowerHtmlNames helper. I found no bugs. The new test fails without the change: uppercase markup gives no hits before the helper runs, so the equality check breaks, and offsets are unchanged so the reported indexes still point into the original text.",
+  "usage": {
+    "input": 4290,
+    "output": 3253,
+    "cache_read": 18317,
+    "cache_write": 3181,
+    "calls": 3,
+    "tool_calls": 4
+  },
+  "cost_usd": 0.002636295,
+  "seconds": 15.278770817,
+  "cut": false
+}

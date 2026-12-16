@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [
+    {
+      "file": "src/rules/code.rs",
+      "line": 1226,
+      "severity": "bug",
+      "title": "PHP rule reports a safe token because an unrelated rand() later on the same line",
+      "body": "The new PHP pattern runs `[^\\n]*` between the secret-like name and the call, so the gap crosses `;`. A secret assigned a CSPRNG value, followed on the same line by an unrelated non-secret `rand()`, is reported. The exemption only looks at the name's own suffix (`_count`, `Length`, ...), so it does not help here. The js_py rule has the same gap, but this is a new rule and should not copy it. Bound the gap to one statement, e.g. `[^;\\n]*`, so the call must belong to the same assignment.",
+      "example": "<?php $token = random_int(1, 9); $n = rand(1, 6);  -> line 1 is reported as code.insecure-random, but $token is made with random_int() and is safe. With `[^;\\n]*` it is quiet."
+    },
+    {
+      "file": "src/rules/code.rs",
+      "line": 1226,
+      "severity": "missed_case",
+      "title": "Upper-case PHP function names are not matched",
+      "body": "PHP function names are case-insensitive, but the call alternatives `mt_rand|rand|uniqid|lcg_value|str_shuffle` are written in lower case and have no (?i) flag. A call written as MT_RAND or Rand is not reported, although it is the same insecure generator. Make only the function-name part case-insensitive, e.g. `(?i:mt_rand|rand|uniqid|lcg_value|str_shuffle)`, so the name prefix and its exemptions stay as they are.",
+      "example": "<?php $resetToken = MT_RAND(100000, 999999); -> not reported; PHP runs it the same as mt_rand(), so it should be reported like line 2 of the fixture."
+    }
+  ],
+  "summary": "The new PHP rule for insecure random reports the right fixture lines and its exemption works for the cases in the fixture. It has one false positive from the unbounded gap between the name and the call, and it misses upper-case PHP function names.",
+  "usage": {
+    "input": 9239,
+    "output": 4077,
+    "cache_read": 17018,
+    "cache_write": 8509,
+    "calls": 3,
+    "tool_calls": 4
+  },
+  "cost_usd": 0.004196205,
+  "seconds": 18.631488209,
+  "cut": false
+}

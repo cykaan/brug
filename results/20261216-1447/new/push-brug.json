@@ -1,0 +1,25 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [
+    {
+      "file": "src/git.rs",
+      "line": 74,
+      "severity": "bug",
+      "title": "A force-pushed rebase is reviewed against the old branch's merge-base, so other people's commits are reviewed",
+      "body": "push_base takes `before` as the base whenever `merge-base before head` succeeds. It does not check that `before` is an ancestor of the head. When a branch is rebased onto a newer main and force-pushed, `before` (the old tip) is not an ancestor of the new head, but it still shares history with it. The merge-base is then the old main commit, and `git.diff(base, ...)` runs `base...head`, which covers every commit that main gained since then. Brug reviews those upstream changes and may comment on them as if they were part of the push. The intent in the comment is to compare with the commit the branch was at before the push. Use `before` only when `git merge-base --is-ancestor before head` succeeds, and otherwise fall back to `head^`.",
+      "example": "main is at M0. Branch t has A = M0 + a. Main moves to M1. The branch is rebased and force-pushed as B = M1 + a'. before = A, and merge-base(A, B) = M0. The diff is M0...B, which includes M0..M1 (other people's changes) plus a'. The expected diff is only a' (B^...B)."
+    }
+  ],
+  "summary": "The push path reviews a range that can include commits the push did not add when the old tip is not an ancestor of the new head (a forced push after a rebase). The other pieces I checked (event parsing, the cut helper, the workflow condition, the Markdown changes) look right.",
+  "usage": {
+    "input": 4,
+    "output": 5990,
+    "cache_read": 3985,
+    "cache_write": 16380,
+    "calls": 1,
+    "tool_calls": 0
+  },
+  "cost_usd": 0.00508275,
+  "seconds": 28.71130481,
+  "cut": false
+}

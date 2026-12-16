@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "findings": [],
+  "summary": "The change makes secret.postman-api-key accept an escaped \\n, \\r or \\t before the key, matching the other provider rules, and adds a unit case, a fixture line and a changelog entry. I found no problems: the regex follows the same pattern as the neighbouring rules, the {{fake:postman}} placeholder exists in tests/common/mod.rs, and the new EXPECTED line (config.py:177) matches the new fixture line.",
+  "usage": {
+    "input": 1965,
+    "output": 1447,
+    "cache_read": 12121,
+    "cache_write": 4239,
+    "calls": 2,
+    "tool_calls": 2
+  },
+  "cost_usd": 0.001571085,
+  "seconds": 7.118562645,
+  "cut": false
+}
